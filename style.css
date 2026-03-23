@@ -12,18 +12,24 @@ body{
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background: url("background-blur.jpg") no-repeat center;
+    background: url("vackground2.webp") no-repeat center;
+}
+.slider-wrapper{
+    overflow: hidden;
+    /* max-width: 1200px; */
+    margin: 0 70px 55px;
 }
 .card-list .card-item {
     color: #fff;
-    width: 400px;
+    /* position: absolute; */
     padding: 35px;
     display: flex;
     border-radius: 10px;
     flex-direction: column;
     align-items: center;
+    backdrop-filter: blur(10px);
     background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
 }
 
 .card-list .card-item .user-image {
@@ -44,17 +50,48 @@ body{
 }
 
 .card-list .card-item .message-button {
-    font-size: 1.25rem;
-    padding: 10px 35px;
-    color: #030728;
-    border-radius: 6px;
-    font-weight: 500;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;                
+    z-index: 3;
+    min-width: 420px;          
+    background: #ffffff;       
+    color: #000000;            
+    border: 2px solid #ffffff; 
+    padding: 0.6rem 1.25rem; 
+    border-radius: 8px;
     cursor: pointer;
-    border: 1px solid transparent;
-    background: #fff;
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
+/* improvemnts section  */
+.card-list .card-item .reveal {
+   position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 25px;     
+    z-index: 2;
+    color: #fff;      
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none; 
+    white-space: nowrap;
+}
+
 .card-list .card-item .message-button:hover {
-    background: rgba(255, 255, 255, 0.1 );
-    border: 1px solid #fff;
-    color: #fff;
+    background-color: transparent;
+    color: transparent;        
+    border-color: transparent; 
+}
+.card-list .card-item .message-button:hover + .reveal {
+    opacity: 1;                
+    pointer-events: auto;      
+}
+.slider-wrapper .swiper-pagination-bullet {
+    background: #effd28;
+}
+
+.slider-wrapper .swiper-slider-button {
+    color: #ffff;
+    margin-top: -50px;
 }

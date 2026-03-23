@@ -6,11 +6,11 @@ const swiper = new Swiper('.slider-wrapper', {
     // If we need pagination
     pagination: {
         el: '.swiper-pagination',
-        clicklable: true,
+        clickable: true,
         dynamicBullets: true,
     },
 
-    // Navigation arrows
+    // Nav arrows
     navigation: {
     nextEl: '.swiper-button-next',
     prevEl: '.swiper-button-prev',
